@@ -1,0 +1,57 @@
+<h1>Gestión de Usuarios</h1>
+<link rel="stylesheet" href="usuarios.css">
+<form (ngSubmit)="onSubmit()" #usuarioForm="ngForm">
+  <div>
+    <label>Nombre:</label>
+    <input
+      type="text"
+      name="nombre"
+      [(ngModel)]="usuarioActual.nombre"
+      required
+    />
+  </div>
+
+  <div>
+    <label>Correo:</label>
+    <input
+      type="email"
+      name="correo"
+      [(ngModel)]="usuarioActual.correo"
+      required
+    />
+  </div>
+
+  <button type="submit" [disabled]="usuarioForm.invalid">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+
+  <button type="button" *ngIf="editando" (click)="cancelarEdicion()">
+    Cancelar
+  </button>
+</form>
+
+<hr />
+
+<table border="1" *ngIf="usuarios && usuarios.length > 0">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of usuarios">
+      <td>{{ u.nombre }}</td>
+      <td>{{ u.correo }}</td>
+      <td>
+        <button (click)="editarUsuario(u)">Editar</button>
+        <button (click)="eliminarUsuario(u)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="usuarios && usuarios.length === 0">
+  No hay usuarios registrados.
+</p>
